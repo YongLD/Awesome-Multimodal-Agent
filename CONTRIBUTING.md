@@ -6,7 +6,20 @@ You can [open an issue](https://github.com/YongLD/Awesome-Multimodal-Agent/issue
 
 - A **system** uses more than one modality to select an action, ask a question, retrieve evidence or revise an artifact. Related tools and robot policies belong here when their role in the interaction is clear.
 - A **benchmark** tests an interactive task or a specific capability an agent needs. State what is evaluated and how success is measured.
-- Prefer the authors' resources. A project page with examples is useful even when code is unavailable. Leave the resource field empty if the only source is the paper.
+- Use the authors' implementation for a system's `resource` link. If the repository only announces a future release, link the project page or leave the field empty. For benchmarks, link the evaluation repository or dataset.
+
+## Selecting papers for the homepage
+
+The task index includes preprints and earlier work. To also feature a system on the homepage, fill in all four publication fields in [systems.csv](data/systems.csv). Otherwise, leave all four empty.
+
+| Field | What to enter |
+| --- | --- |
+| `venue` | Conference or journal abbreviation, such as CVPR or TPAMI |
+| `published` | Year of the conference or journal publication, 2025 or 2026. The first preprint may be older. |
+| `record` | Official conference listing, proceedings entry or journal DOI confirming the publication |
+| `stage` | The main contribution of the paper, one of `perception`, `reasoning`, `feedback` or `evolution` |
+
+Use `feedback` for an agent that checks and corrects an action within a task. Use `evolution` when experience changes the agent's memory, skills or policy for later tasks.
 
 ## Sending a pull request
 
@@ -19,10 +32,14 @@ You can [open an issue](https://github.com/YongLD/Awesome-Multimodal-Agent/issue
    python3 scripts/update.py --check
    ```
 
-4. Open the paper and resource links, then include the updated CSV and both READMEs in the pull request. The script checks structure and consistency. It does not test remote links.
+4. Open the paper, publication and resource links. Include the updated CSV and any changed English and Chinese README and SYSTEMS files in the pull request. The script checks structure and consistency. It does not test remote links.
 
 The introductions, toolkits and surveys live directly in [English](README.md) and [简体中文](README.zh-CN.md). Edit those sections in both files. The blocks between matching HTML comments are generated.
 
 ## 中文说明
 
-欢迎直接用中文[提交建议](https://github.com/YongLD/Awesome-Multimodal-Agent/issues/new)。请附上论文和官方资源链接。推荐系统时说明它如何根据观察选择行动，推荐基准时说明评测任务和指标。提交拉取请求时，请修改对应 CSV，运行上面的两条命令，并一并提交中英文 README。
+欢迎直接用中文[提交建议](https://github.com/YongLD/Awesome-Multimodal-Agent/issues/new)。请附上论文和官方资源链接。推荐系统时说明它如何根据观察选择行动，推荐基准时说明评测任务和指标。
+
+任务索引可以收录预印本和早期工作。推荐首页精选论文时，请补全会议或期刊名、正式年份、官方录用或发表记录，以及最能体现论文贡献的阶段。根据结果修正当前行动归入「环境反馈」，把经验用于后续任务归入「智能体进化」。若作者尚未发布实现，可附项目主页或留空。
+
+提交拉取请求时，请修改对应 CSV，运行上面的两条命令，并一并提交有改动的中英文 README 和 SYSTEMS 文件。

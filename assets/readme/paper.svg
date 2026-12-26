@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 22" width="26" height="22" role="img">
+  <title>Paper</title>
+  <rect x=".5" y=".5" width="25" height="21" fill="#b33a39" rx="4" stroke="#98a6ba" stroke-opacity=".5"/>
+  <g transform="translate(0.5 0) scale(1.08)" fill="none" stroke="white" stroke-width="1.35" stroke-linejoin="round"><path d="M7 3.5h7l4 4v9H7Z"/><path d="M14 3.5v4h4M10 10.5h5m-5 3h4"/></g>
+</svg>

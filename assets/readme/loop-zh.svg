@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="1200" height="144" role="img" aria-labelledby="title desc">
+  <title id="title">多模态感知、智能体推理、环境反馈与智能体进化</title>
+  <desc id="desc">智能体观察环境，推理并执行动作，根据反馈检验结果，再将有效经验用于后续任务。</desc>
+  <rect width="1200" height="144" rx="17" fill="#f5f7fc"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g stroke="#8093ad" stroke-width="3">
+      <path d="M276 49h37m-10-10 10 10-10 10M579 49h38m-10-10 10 10-10 10M893 49h26m-10-10 10 10-10 10"/>
+      <path d="M1088 118v2q0 9-9 9H129q-9 0-9-9v-2" stroke-width="2.5"/>
+      <path d="m113 124 7-8 7 8" stroke-width="2.5"/>
+    </g>
+    <g id="perception" transform="translate(22 15)" stroke-width="3.5" stroke="#2360b4">
+      <path d="M15 10V7q0-6 6-6h43q6 0 6 6v28q0 6-6 6H21" fill="#9dcaff"/>
+      <rect x="2" y="12" width="55" height="42" rx="7" fill="#e2eeff"/>
+      <circle cx="43" cy="24" r="4" fill="#2360b4" stroke="none"/>
+      <path d="m3 44 16-17 14 14 7-6 16 14"/>
+      <rect x="25" y="39" width="51" height="29" rx="14" fill="#2360b4" stroke="none"/>
+      <path d="M35 52v3m6-8v13m6-17v21m6-15v9m6-12v15m6-9v3" stroke="white" stroke-width="3"/>
+    </g>
+    <g id="reasoning" transform="translate(335 14)" stroke-width="3.5" stroke="#7340bd">
+      <path d="M13 20v25q0 10 11 10h24M22 12h10q11 0 11 11v3q0 9 10 9h5"/>
+      <path d="M13 26h0q0 10 11 10h7q12 0 12-10v-3q0-11 11-11h6" stroke="#baa0e2" stroke-dasharray="3 6"/>
+      <rect x="3" y="2" width="20" height="20" rx="6" fill="#e5d5fb"/>
+      <circle cx="64" cy="12" r="7" fill="#f5f7fc" stroke="#baa0e2"/>
+      <circle cx="64" cy="35" r="7" fill="#e5d5fb"/>
+      <circle cx="57" cy="56" r="15" fill="#7340bd" stroke="#f5f7fc" stroke-width="3"/>
+      <path d="m50 56 5 5 8-10" stroke="white"/>
+    </g>
+    <g id="feedback" transform="translate(638 14)" stroke="#b75619" stroke-width="3.5">
+      <rect x="2" y="3" width="64" height="50" rx="8" fill="#fff0d7"/>
+      <path d="M3 17h62M11 10h1m8 0h1"/>
+      <path d="M13 35h6l5-10 7 19 6-11h7" stroke="#d56d1e"/>
+      <path d="M45 30 49 68l10-11 8 12 8-6-8-11 14-3Z" fill="#b75619" stroke="#f5f7fc" stroke-width="3"/>
+    </g>
+    <g id="evolution" transform="translate(941 13)" stroke="#087a6c" stroke-width="3.5">
+      <path d="M3 53 35 68 67 53M3 41l32 15 32-15" />
+      <path d="M3 29 35 14 67 29 35 44Z" fill="#a0e5d1"/>
+      <path d="m30 29 13-13 8 7L70 4m-15 0h15v15" stroke="#f5f7fc" stroke-width="10"/>
+      <path d="m30 29 13-13 8 7L70 4m-15 0h15v15" stroke-width="4.5"/>
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="650" fill="#142942">
+    <text x="111" y="58" font-size="28">多模态感知</text>
+    <text x="422" y="58" font-size="28">智能体推理</text>
+    <text x="727" y="58" font-size="28">环境反馈</text>
+    <text x="1031" y="58" font-size="28">智能体进化</text>
+    <g text-anchor="middle" fill="#425675" font-weight="500" font-size="20">
+      <text x="137" y="107">融合图像、语音与文本</text>
+      <text x="440" y="107">制定计划并执行动作</text>
+      <text x="749" y="107">核对结果并及时纠错</text>
+      <text x="1050" y="107">积累经验并更新策略</text>
+    </g>
+  </g>
+</svg>
