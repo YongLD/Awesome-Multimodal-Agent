@@ -10,7 +10,7 @@ You can [open an issue](https://github.com/YongLD/Awesome-Multimodal-Agent/issue
 
 ## Organizing papers by chapter
 
-Add a paper once to [papers.csv](data/papers.csv). For an annotated system, use [systems.csv](data/systems.csv) instead. Both files feed the homepage. To include an existing paper in another chapter, add a space-separated key to its `topics` field. For example, `memory information` places a long-video memory paper under both Memory and Information Environments.
+Add a paper once to [papers.csv](data/papers.csv). For a system in the task index, use [systems.csv](data/systems.csv) instead. Both files feed the homepage. To include an existing paper in another chapter, add a space-separated key to its `topics` field. For example, `memory information` places a long-video memory paper under both Memory and Information Environments.
 
 | Chapter | Topic keys |
 | --- | --- |
@@ -32,7 +32,7 @@ Use the full title and an HTTPS link to the paper. The `year` field refers to th
 ## Sending a pull request
 
 1. Update a paper or system as described above. Benchmark entries go in [benchmarks.csv](data/benchmarks.csv). A paper can introduce both an agent and a benchmark.
-2. For annotated systems and benchmarks, reuse an existing domain and task. Describe one concrete behavior in English and Simplified Chinese. Use the metric fields for benchmarks. If you need help translating, an issue in either language is enough.
+2. For each paper, describe one specific method or evaluation in a single sentence in both English (`focus`) and Simplified Chinese (`focus_zh`). For systems and benchmarks, reuse an existing domain and task. Include metrics for benchmarks. If you need help translating, an issue in either language is enough.
 3. From the repository root, regenerate the lists with Python 3.9 or newer. The script uses the standard library and runs offline.
 
    ```sh
@@ -48,6 +48,6 @@ The introductions, toolkits and surveys live directly in [English](README.md) an
 
 欢迎直接用中文[提交建议](https://github.com/YongLD/Awesome-Multimodal-Agent/issues/new)。请附上论文和官方资源链接。推荐系统时说明它如何根据观察选择行动，推荐基准时说明评测任务和指标。
 
-普通论文请录入 [papers.csv](data/papers.csv)，有中英文任务说明的系统请录入 [systems.csv](data/systems.csv)，基准请录入 [benchmarks.csv](data/benchmarks.csv)。同一篇论文只需录入一次。需要跨章节展示时，在 `topics` 中用空格分隔上表中的分类，例如 `memory information`。有正式录用或发表记录时，请同时填写会议或期刊名、正式年份和官方记录。若作者尚未发布实现，可附项目主页或留空。
+普通论文请录入 [papers.csv](data/papers.csv)，按任务索引的系统请录入 [systems.csv](data/systems.csv)，基准请录入 [benchmarks.csv](data/benchmarks.csv)。同一篇论文只需录入一次。请在 `focus` 和 `focus_zh` 中各用一句话说明论文的具体方法或评测内容，分别填写英文和简体中文。需要跨章节展示时，在 `topics` 中用空格分隔上表中的分类，例如 `memory information`。有正式录用或发表记录时，请同时填写会议或期刊名、正式年份和官方记录。若作者尚未发布实现，可附项目主页或留空。
 
 提交拉取请求时，请修改对应 CSV，运行上面的两条命令，并一并提交有改动的中英文 README 和 SYSTEMS 文件。

@@ -35,9 +35,9 @@ TASKS = {
 def load(kind):
     with (ROOT / "data" / f"{kind}.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
-    fields = {"name", "year", "title", "paper", "resource"}
+    fields = {"name", "year", "title", "paper", "resource", "focus", "focus_zh"}
     if kind != "papers":
-        fields.update(("domain", "task", "focus", "focus_zh"))
+        fields.update(("domain", "task"))
     if kind == "benchmarks":
         fields.update(("metric", "metric_zh"))
     else:
@@ -49,6 +49,8 @@ def load(kind):
         location = f"{kind}.csv row {i}"
         if set(row) != fields or None in row.values() or any(not row[k].strip() for k in required):
             raise ValueError(f"{location} has missing or unexpected fields")
+        if any("\n" in row[k] or "\r" in row[k] for k in ("title", "focus", "focus_zh")):
+            raise ValueError(f"{location} needs a single line for each title and summary")
         if kind != "papers" and (row["domain"] not in DOMAINS or row["task"] not in TASKS):
             raise ValueError(f"{location} has an unknown domain or task")
         if not (len(row["year"]) == 4 and row["year"].isdigit()):
@@ -165,12 +167,27 @@ def publication(row):
     return row["year"]
 
 
-def link(row, benchmark=False):
+def table_text(value):
+    return escape(value, quote=False).replace("|", "&#124;")
+
+
+def named_paper(row):
     title = escape(row["title"], quote=True).replace("|", "&#124;")
-    ref = f'[{row["name"]}]({row["paper"]} "{title}")'
-    if not benchmark:
-        ref = f"**{ref}**"
-    return f'{ref} · {publication(row)}' + ("<br>" if benchmark else " ") + badges(row)
+    return f'[{table_text(row["name"])}]({row["paper"]} "{title}")'
+
+
+def paper_table(rows, lang, *, by_task=False):
+    heading = ("System", "系统") if by_task else ("Paper", "论文")
+    lines = [f"| {heading[0]} & summary | Resources |" if not lang
+             else f"| {heading[1]}与简介 | 发表与资源 |", "| --- | :---: |"]
+    for row in rows:
+        title = named_paper(row) if by_task else table_text(row["title"])
+        summary = table_text(row[("focus", "focus_zh")[lang]])
+        source = publication(row)
+        if not row["record"] and urlsplit(row["paper"]).hostname == "arxiv.org":
+            source = "arXiv " + source
+        lines.append(f"| **{title}**<br>{summary} | {source}<br>{badges(row)} |")
+    return lines
 
 
 def chapter_lists(rows, lang):
@@ -213,15 +230,7 @@ def chapter_lists(rows, lang):
                 if not papers:
                     raise ValueError(f"No papers assigned to {key}")
                 lines += [("#### " if nested else "### ") + TOPICS[key][lang], ""]
-                for r in sorted(papers, key=paper_order):
-                    title = escape(r["title"], quote=False).replace("|", "&#124;")
-                    if ":" in title and len(title.split(":", 1)[0]) <= 24:
-                        name, rest = title.split(":", 1)
-                        title = f"**{name}**:{rest}"
-                    source = publication(r)
-                    if not r["record"] and urlsplit(r["paper"]).hostname == "arxiv.org":
-                        source = "arXiv " + source
-                    lines.append(f"- {badges(r)}&ensp;{source} · {title}")
+                lines += paper_table(sorted(papers, key=paper_order), lang)
                 lines += [""]
                 if not nested or key == topics[-1]:
                     lines += [f'[{("Back to contents", "返回目录")[lang]} ↑](#{top})', ""]
@@ -249,7 +258,8 @@ def catalogue(rows, lang, benchmark=False):
             for row in entries:
                 task = row["focus" + suffix].replace("|", r"\|")
                 metric = row["metric" + suffix].replace("|", r"\|")
-                lines.append(f"| {link(row, True)} | {task}<br>*{metric}* |")
+                ref = f'{named_paper(row)} · {row["year"]}<br>{badges(row)}'
+                lines.append(f"| {ref} | {task}<br>*{metric}* |")
         else:
             headings = {r["task"]: TASKS[r["task"]][lang] for r in entries}
             lines += ["## " + names[lang], "", " · ".join(
@@ -257,9 +267,7 @@ def catalogue(rows, lang, benchmark=False):
             )]
             for task, heading in headings.items():
                 lines += ["", "### " + heading, ""]
-                for row in entries:
-                    if row["task"] == task:
-                        lines.append(f'- {link(row)} — {row["focus" + suffix]}')
+                lines += paper_table((r for r in entries if r["task"] == task), lang, by_task=True)
         top = ("awesome-multimodal-agent", "多模态智能体精选") if benchmark else ("systems-by-task", "按任务查找系统")
         lines += ["", f'[{("Back to top", "返回顶部")[lang]} ↑](#{top[lang]})', ""]
     return "\n".join(lines).strip()
