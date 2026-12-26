@@ -8,23 +8,31 @@ You can [open an issue](https://github.com/YongLD/Awesome-Multimodal-Agent/issue
 - A **benchmark** tests an interactive task or a specific capability an agent needs. State what is evaluated and how success is measured.
 - Use the authors' implementation for a system's `resource` link. If the repository only announces a future release, link the project page or leave the field empty. For benchmarks, link the evaluation repository or dataset.
 
-## Selecting papers for the homepage
+## Organizing papers by chapter
 
-The task index includes preprints and earlier work. To also feature a system on the homepage, fill in all four publication fields in [systems.csv](data/systems.csv). Otherwise, leave all four empty.
+Add a paper once to [papers.csv](data/papers.csv). For an annotated system, use [systems.csv](data/systems.csv) instead. Both files feed the homepage. To include an existing paper in another chapter, add a space-separated key to its `topics` field. For example, `memory information` places a long-video memory paper under both Memory and Information Environments.
+
+| Chapter | Topic keys |
+| --- | --- |
+| Methods · Perception | `fusion` · `spatial` · `active` |
+| Methods · Reasoning and Memory | `memory` · `reasoning` |
+| Methods · Planning and Execution | `planning` · `grounding` · `policy` |
+| Methods · Verification and Adaptation | `verification` · `learning` · `human` (collaborative feedback) |
+| Modalities and Environments | `information` · `software` · `simulated` · `physical` · `cross` |
+| Emerging Technologies | `perception-models` · `world` · `streaming` · `collaboration` · `harness` · `improvement` |
+
+Use the full title and an HTTPS link to the paper. The `year` field refers to the first arXiv version or the linked publication. Supply all three fields below when a publication or acceptance record is available. Otherwise leave them empty.
 
 | Field | What to enter |
 | --- | --- |
-| `venue` | Conference or journal abbreviation, such as CVPR or TPAMI |
-| `published` | Year of the conference or journal publication, 2025 or 2026. The first preprint may be older. |
-| `record` | Official conference listing, proceedings entry or journal DOI confirming the publication |
-| `stage` | The main contribution of the paper, one of `perception`, `reasoning`, `feedback` or `evolution` |
-
-Use `feedback` for an agent that checks and corrects an action within a task. Use `evolution` when experience changes the agent's memory, skills or policy for later tasks.
+| `venue` | Conference or journal abbreviation, including the track where relevant, such as ACL Findings |
+| `published` | Year of the conference or journal publication |
+| `record` | Official conference listing, proceedings entry or journal DOI |
 
 ## Sending a pull request
 
-1. Add one row to [systems.csv](data/systems.csv) or [benchmarks.csv](data/benchmarks.csv). Reuse an existing domain and task. Check the paper URL for duplicates within that file. A paper can introduce both a system and a benchmark.
-2. Use the full paper title, a stable HTTPS link and the year of the first arXiv version or the linked proceedings. Describe one concrete behavior in English and Simplified Chinese. Use the metric fields for benchmarks. If you need help translating, an issue in either language is enough.
+1. Update a paper or system as described above. Benchmark entries go in [benchmarks.csv](data/benchmarks.csv). A paper can introduce both an agent and a benchmark.
+2. For annotated systems and benchmarks, reuse an existing domain and task. Describe one concrete behavior in English and Simplified Chinese. Use the metric fields for benchmarks. If you need help translating, an issue in either language is enough.
 3. From the repository root, regenerate the lists with Python 3.9 or newer. The script uses the standard library and runs offline.
 
    ```sh
@@ -40,6 +48,6 @@ The introductions, toolkits and surveys live directly in [English](README.md) an
 
 欢迎直接用中文[提交建议](https://github.com/YongLD/Awesome-Multimodal-Agent/issues/new)。请附上论文和官方资源链接。推荐系统时说明它如何根据观察选择行动，推荐基准时说明评测任务和指标。
 
-任务索引可以收录预印本和早期工作。推荐首页精选论文时，请补全会议或期刊名、正式年份、官方录用或发表记录，以及最能体现论文贡献的阶段。根据结果修正当前行动归入「环境反馈」，把经验用于后续任务归入「智能体进化」。若作者尚未发布实现，可附项目主页或留空。
+普通论文请录入 [papers.csv](data/papers.csv)，有中英文任务说明的系统请录入 [systems.csv](data/systems.csv)，基准请录入 [benchmarks.csv](data/benchmarks.csv)。同一篇论文只需录入一次。需要跨章节展示时，在 `topics` 中用空格分隔上表中的分类，例如 `memory information`。有正式录用或发表记录时，请同时填写会议或期刊名、正式年份和官方记录。若作者尚未发布实现，可附项目主页或留空。
 
 提交拉取请求时，请修改对应 CSV，运行上面的两条命令，并一并提交有改动的中英文 README 和 SYSTEMS 文件。

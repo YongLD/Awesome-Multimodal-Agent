@@ -1,8 +1,9 @@
-"""Regenerate the two catalogues in place. No downloads or third-party packages."""
+"""Rebuild the bilingual chapter lists and task indexes. No downloads or third-party packages."""
 import argparse
 import csv
 from html import escape
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,29 +35,35 @@ TASKS = {
 def load(kind):
     with (ROOT / "data" / f"{kind}.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
-    fields = {"domain", "task", "name", "year", "title", "paper", "resource", "focus", "focus_zh"}
+    fields = {"name", "year", "title", "paper", "resource"}
+    if kind != "papers":
+        fields.update(("domain", "task", "focus", "focus_zh"))
     if kind == "benchmarks":
         fields.update(("metric", "metric_zh"))
     else:
-        fields.update(("venue", "published", "record", "stage"))
-    required = fields - {"resource", "venue", "published", "record", "stage"}
+        fields.update(("venue", "published", "record", "topics"))
+    required = fields - {"resource", "venue", "published", "record"}
     papers = set()
     records = set()
     for i, row in enumerate(rows, 2):
         location = f"{kind}.csv row {i}"
         if set(row) != fields or None in row.values() or any(not row[k].strip() for k in required):
             raise ValueError(f"{location} has missing or unexpected fields")
-        if row["domain"] not in DOMAINS or row["task"] not in TASKS:
+        if kind != "papers" and (row["domain"] not in DOMAINS or row["task"] not in TASKS):
             raise ValueError(f"{location} has an unknown domain or task")
         if not (len(row["year"]) == 4 and row["year"].isdigit()):
             raise ValueError(f"{location} needs a four-digit year")
-        if kind == "systems" and any(row[k] for k in ("stage", "venue", "published", "record")):
-            if (row["stage"] not in STAGES or row["published"] not in ("2025", "2026")
-                    or not row["venue"] or not row["record"]):
-                raise ValueError(f"{location} needs a stage, venue, year and acceptance record")
-            if row["record"] in records:
-                raise ValueError(f"{location} repeats a publication record")
-            records.add(row["record"])
+        if kind != "benchmarks":
+            tags = row["topics"].split()
+            if set(tags) - TOPICS.keys() or len(tags) != len(set(tags)):
+                raise ValueError(f"{location} has invalid or repeated topics")
+            if any(row[k] for k in ("venue", "published", "record")):
+                if (not row["venue"].strip() or not row["record"]
+                        or not re.fullmatch(r"(19|20)[0-9]{2}", row["published"])):
+                    raise ValueError(f"{location} needs a venue, year and official record")
+                if row["record"] in records:
+                    raise ValueError(f"{location} repeats a publication record")
+                records.add(row["record"])
         for url in filter(None, (row["paper"], row["resource"], row.get("record"))):
             parts = urlsplit(url)
             if parts.scheme != "https" or not parts.hostname or any(c in url for c in ' ()<>|"\r\n'):
@@ -66,32 +73,77 @@ def load(kind):
         papers.add(row["paper"])
     if not rows:
         raise ValueError(f"{kind}.csv has no entries")
+    if kind == "papers":
+        return rows
     order = {task: i for i, task in enumerate(TASKS)}
     return sorted(rows, key=lambda r: (order[r["task"]], -int(r.get("published") or r["year"]), r["name"].casefold()))
 
 
-STAGES = {
-    "perception": (
-        ("Multimodal perception", "多模态感知"),
-        ("What should the agent inspect next? It can zoom in on a chart, revisit a video segment or listen for a cue.",
-         "智能体还缺什么信息？它可以放大图表局部、回看一段视频，或结合声音定位事件。"),
-    ),
-    "reasoning": (
-        ("Agent reasoning", "智能体推理"),
-        ("Which action serves the goal? The agent combines observations with memory to choose a tool, a route or a motion.",
-         "下一步该怎么做？智能体结合观察与记忆，选择工具、规划路线或生成动作。"),
-    ),
-    "feedback": (
-        ("Environmental feedback", "环境反馈"),
-        ("Did the action work? A changed screen, a new camera view or a tool result can reveal a mistake and prompt a retry.",
-         "行动是否奏效？智能体从屏幕变化、相机新画面或工具返回结果中发现偏差，及时调整行动。"),
-    ),
-    "evolution": (
-        ("Agent evolution", "智能体进化"),
-        ("What carries over to the next task? Agents can retain successful strategies, revise memories or train on verified trajectories.",
-         "什么经验能留给下一次任务？智能体可以提炼可复用的策略、修订记忆，或用验证过的轨迹继续训练。"),
-    ),
+# The methods chapter has one more level than the other two chapters.
+TOPICS = {
+    "fusion": ("Encoding, Alignment, and Fusion", "编码、对齐与融合"),
+    "spatial": ("Visual and Spatial Grounding", "视觉与空间定位"),
+    "active": ("Active Perception", "主动感知"),
+    "memory": ("Memory", "记忆"),
+    "reasoning": ("Reasoning", "推理"),
+    "planning": ("Task Planning", "任务规划"),
+    "grounding": ("Action Grounding", "动作定位与映射"),
+    "policy": ("Action Policies", "动作策略"),
+    "verification": ("Verification and Recovery", "验证与恢复"),
+    "learning": ("Reflection and Learning", "反思与学习"),
+    "human": ("Collaborative Feedback", "协作反馈"),
+    "information": ("Information Environments", "信息环境"),
+    "software": ("Software Environments", "软件环境"),
+    "simulated": ("Simulated Environments", "仿真环境"),
+    "physical": ("Physical Environments", "物理环境"),
+    "cross": ("Cross-Environment Interaction and Transfer", "跨环境交互与迁移"),
+    "perception-models": ("Agentic Perception Models", "智能体感知模型"),
+    "world": ("Multimodal World Models", "多模态世界模型"),
+    "streaming": ("Streaming and Asynchronous Control", "流式与异步控制"),
+    "collaboration": ("Multi-Agent Collaboration", "多智能体协作"),
+    "harness": ("Harness Engineering", "Harness 工程"),
+    "improvement": ("Recursive Self-Improvement", "递归自我改进"),
 }
+METHODS = {
+    ("Perception", "感知"): ("fusion", "spatial", "active"),
+    ("Reasoning and Memory", "推理与记忆"): ("memory", "reasoning"),
+    ("Planning and Execution", "规划与执行"): ("planning", "grounding", "policy"),
+    ("Verification and Adaptation", "验证与适应"): ("verification", "learning", "human"),
+}
+CHAPTERS = [
+    (("Methods and Frameworks for Multimodal Agents", "多模态智能体的方法与框架"),
+     ("Methods", "方法与框架"), METHODS),
+    (("Modalities and Environments", "模态与环境"),
+     ("Environments", "模态与环境"),
+     ("information", "software", "simulated", "physical", "cross")),
+    (("Emerging Technologies for Multimodal Agents", "多模态智能体的前沿技术"),
+     ("Emerging technologies", "前沿技术"),
+     ("perception-models", "world", "streaming", "collaboration", "harness", "improvement")),
+]
+
+
+def anchor(title):
+    return "#" + re.sub(r"[,、（）]", "", title.lower()).replace(" ", "-")
+
+
+def nav(title):
+    return f"[{title}]({anchor(title)})"
+
+
+def check_unique(rows):
+    for field in ("paper", "title", "record"):
+        seen = set()
+        for row in rows:
+            key = row[field]
+            if not key:
+                continue
+            if field == "title":
+                key = re.sub(r"[^a-z0-9]", "", key.casefold())
+            elif "arxiv.org/abs/" in key:
+                key = re.sub(r"v[0-9]+$", "", key)
+            if key in seen:
+                raise ValueError(f"Repeated {field} for {row['name']}. Use multiple topics on one row.")
+            seen.add(key)
 
 
 def badge(label, url):
@@ -121,28 +173,66 @@ def link(row, benchmark=False):
     return f'{ref} · {publication(row)}' + ("<br>" if benchmark else " ") + badges(row)
 
 
-def recent_papers(rows, lang):
-    count = sum(bool(r["stage"]) for r in rows)
-    repos = sum(bool(r["stage"]) and urlsplit(r["resource"]).hostname == "github.com" for r in rows)
+def chapter_lists(rows, lang):
+    top = ("awesome-multimodal-agent", "多模态智能体精选")[lang]
+    groups = {key: [] for key in TOPICS}
+    for row in rows:
+        for key in row["topics"].split():
+            groups[key].append(row)
+    recent = sum(r["published"] in {"2025", "2026"} for r in rows)
+    repos = sum(urlsplit(r["resource"]).hostname == "github.com" for r in rows)
     lines = [(
-        f"**{count} selected papers** · **{repos} with GitHub repositories** · Select a venue to view the official record.",
-        f"精选 **{count} 篇论文**，其中 **{repos} 篇**附有 GitHub 仓库。点击会议或期刊名可查看正式记录。",
+        f"**{len(rows)} distinct papers** · {recent} with 2025–2026 publication records · {repos} with GitHub repositories",
+        f"**{len(rows)} 篇独立论文** · {recent} 篇有 2025–2026 年正式发表或录用记录 · {repos} 篇提供 GitHub 仓库",
     )[lang], ""]
-    for stage, (headings, prompts) in STAGES.items():
-        group = [r for r in rows if r["stage"] == stage]
-        lines += ["### " + headings[lang], "", prompts[lang], "",
-                  ("| Paper | Resources |", "| 论文 | 发表与资源 |")[lang],
-                  "| --- | :---: |"]
-        for row in sorted(group, key=lambda r: (-int(r["published"]), r["venue"], r["name"].casefold())):
-            title = escape(row["title"], quote=False).replace("|", "&#124;")
-            if title.casefold().startswith(row["name"].casefold() + ":"):
-                name, rest = title.split(":", 1)
-                title = f"**{name}**:{rest}"
-            else:
-                title = f'**{row["name"]}**<br>{title}'
-            lines.append(f'| {title} | {publication(row)}<br>{badges(row)} |')
-        lines += [""]
+    for heading, short, section in CHAPTERS:
+        if isinstance(section, dict):
+            keys = [key for topics in section.values() for key in topics]
+            headings = section.keys()
+        else:
+            keys = section
+            headings = [TOPICS[key] for key in keys]
+        count = len({r["paper"] for key in keys for r in groups[key]})
+        unit = ("papers", "篇")[lang]
+        links = " · ".join(nav(h[lang]) for h in headings)
+        lines += [f"**[{short[lang]}]({anchor(heading[lang])})** · {count} {unit}<br>{links}", ""]
+    lines += [(
+        "Select a venue for the official record, the document icon for the paper or the GitHub icon for code. "
+        "Papers can appear in several chapters. The total counts each paper once.",
+        "点击会议或期刊名查看正式记录，点击文档图标读论文，点击 GitHub 图标看代码。跨章节收录的论文只计一次。",
+    )[lang], ""]
+    for heading, _, section in CHAPTERS:
+        lines += ["## " + heading[lang], ""]
+        nested = isinstance(section, dict)
+        for group, topics in (section.items() if nested else [(None, section)]):
+            if nested:
+                lines += ["### " + group[lang], "",
+                          " · ".join(nav(TOPICS[key][lang]) for key in topics), ""]
+            for key in topics:
+                papers = groups[key]
+                if not papers:
+                    raise ValueError(f"No papers assigned to {key}")
+                lines += [("#### " if nested else "### ") + TOPICS[key][lang], ""]
+                for r in sorted(papers, key=paper_order):
+                    title = escape(r["title"], quote=False).replace("|", "&#124;")
+                    if ":" in title and len(title.split(":", 1)[0]) <= 24:
+                        name, rest = title.split(":", 1)
+                        title = f"**{name}**:{rest}"
+                    source = publication(r)
+                    if not r["record"] and urlsplit(r["paper"]).hostname == "arxiv.org":
+                        source = "arXiv " + source
+                    lines.append(f"- {badges(r)}&ensp;{source} · {title}")
+                lines += [""]
+                if not nested or key == topics[-1]:
+                    lines += [f'[{("Back to contents", "返回目录")[lang]} ↑](#{top})', ""]
     return "\n".join(lines).strip()
+
+
+def paper_order(row):
+    year = row["published"] or row["year"]
+    # Put confirmed recent publications first, then preprints and foundational work.
+    priority = 0 if row["published"] in {"2025", "2026"} else 1
+    return priority, -int(year), row["venue"], row["name"].casefold()
 
 
 def catalogue(rows, lang, benchmark=False):
@@ -184,9 +274,11 @@ def replace_block(text, key, body):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail on stale README sections without writing")
+    parser.add_argument("--check", action="store_true", help="fail on stale chapter lists or task indexes without writing")
     check = parser.parse_args().check
     systems, benchmarks = load("systems"), load("benchmarks")
+    papers = systems + load("papers")
+    check_unique(papers)
     updates = {}
     for lang, filename in enumerate(("README.md", "README.zh-CN.md")):
         path = ROOT / filename
@@ -198,15 +290,14 @@ def main():
             updates[index] = rendered
         stats = [
             ("README.zh-CN.md", "简体中文") if not lang else ("README.md", "English"),
+            *((anchor(title[lang]), short[lang]) for title, short, _ in CHAPTERS),
             (index.name, f"{len(systems)} " + ("systems by task", "个系统与方法")[lang]),
             (("#benchmarks", "#评测基准")[lang], f"{len(benchmarks)} " + ("benchmarks", "个评测基准")[lang]),
-            (("#toolkits", "#开发工具")[lang], ("Toolkits", "开发工具")[lang]),
-            (("#surveys", "#综述")[lang], ("Surveys", "综述")[lang]),
             ("CONTRIBUTING.md", ("Contribute", "参与贡献")[lang]),
         ]
         links = " · ".join(f'<a href="{url}">{label}</a>' for url, label in stats)
         new = replace_block(text, "counts", f'<p align="center">{links}</p>')
-        new = replace_block(new, "papers", recent_papers(systems, lang))
+        new = replace_block(new, "papers", chapter_lists(papers, lang))
         new = replace_block(new, "benchmarks", catalogue(benchmarks, lang, True))
         if new != text:
             updates[path] = new
@@ -215,7 +306,7 @@ def main():
     for path, new in updates.items():
         path.write_text(new, encoding="utf-8")
         print("Updated", path.name)
-    print(f"{len(systems)} systems, {len(benchmarks)} benchmarks")
+    print(f"{len(papers)} papers, {len(systems)} annotated systems, {len(benchmarks)} benchmarks")
 
 
 if __name__ == "__main__":
