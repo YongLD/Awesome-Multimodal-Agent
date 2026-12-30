@@ -2,7 +2,7 @@
 
 <!-- counts -->
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="#methods-and-frameworks-for-multimodal-agents">Methods</a> · <a href="#modalities-and-environments">Environments</a> · <a href="#emerging-technologies-for-multimodal-agents">Emerging technologies</a> · <a href="SYSTEMS.md">147 systems by task</a> · <a href="#benchmarks">45 benchmarks</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="#methods-and-frameworks-for-multimodal-agents">Methods</a> · <a href="#modalities-and-environments">Environments</a> · <a href="#emerging-technologies-for-multimodal-agents">Emerging technologies</a> · <a href="SYSTEMS.md">147 systems by task</a> · <a href="#benchmarks">47 benchmarks</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
 <!-- /counts -->
 
@@ -755,6 +755,7 @@ Match the metric to the question. [ScreenSpot](https://arxiv.org/abs/2401.10935)
 | [M³-Bench](https://arxiv.org/abs/2511.17729 "M³-Bench: Multi-Modal, Multi-Hop, Multi-Threaded Tool-Using MLLM Agent Benchmark") · 2025<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2511.17729)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/EtaYang10th/Open-M3-Bench) | Pass results between tools in branching multimodal workflows<br>*Task completion* |
 | [COMMA](https://arxiv.org/abs/2410.07553 "COMMA: A Communicative Multimodal Multi-Agent Benchmark") · 2024<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2410.07553)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/tossowski/COMMA) | Solve puzzles by exchanging clues with a partner who sees different information<br>*Success rate* |
 | [GAIA](https://arxiv.org/abs/2311.12983 "GAIA: a benchmark for General AI Assistants") · 2023<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2311.12983)&nbsp;[![Data](assets/readme/data.svg)](https://huggingface.co/datasets/gaia-benchmark/GAIA) | Combine browsing, file inspection and tool use to answer real-world questions<br>*Answer accuracy* |
+| [AICC Bench](https://arxiv.org/abs/2612.30293 "AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?") · 2026<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2612.30293)&nbsp;[![Data](assets/readme/data.svg)](https://huggingface.co/datasets/sungguk/aicc-bench) | Decide when to search during a call and deliver the answer before the deadline<br>*Search decisions by evidence state and spoken answer accuracy by deadline* |
 | [Audio2Tool](https://arxiv.org/abs/2604.22821 "Audio2Tool: Speak, Call, Act -- A Dataset for Benchmarking Speech Tool Use") · 2026<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2604.22821)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/audio2tool/Audio2Tool) | Translate spoken requests into tool calls and their arguments<br>*Tool accuracy and argument F1* |
 
 [Back to top ↑](#awesome-multimodal-agent)
@@ -763,6 +764,7 @@ Match the metric to the question. [ScreenSpot](https://arxiv.org/abs/2401.10935)
 
 | Benchmark | Task and metric |
 | --- | --- |
+| [TickCUA Boards](https://arxiv.org/abs/2612.44286 "TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters") · 2026<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2612.44286)&nbsp;[![Data](assets/readme/data.svg)](https://huggingface.co/datasets/sungguk/TickCUA-Boards) | Open a report after sorting using the order of earlier alerts<br>*Both alert orders correct within 600 ms of activation* |
 | [Online-Mind2Web](https://arxiv.org/abs/2504.01382 "An Illusion of Progress? Assessing the Current State of Web Agents") · 2025<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2504.01382)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/OSU-NLP-Group/Online-Mind2Web) | Complete requests on live websites<br>*Task success* |
 | [VisualWebArena](https://arxiv.org/abs/2401.13649 "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks") · 2024<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2401.13649)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/web-arena-x/visualwebarena) | Use visual cues to shop, browse classifieds and interact on forums<br>*Task success* |
 | [WorkArena](https://arxiv.org/abs/2403.07718 "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?") · 2024<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2403.07718)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/ServiceNow/WorkArena) | Find records, fill forms and use knowledge bases in ServiceNow<br>*Task success* |
