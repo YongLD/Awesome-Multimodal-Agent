@@ -2,7 +2,7 @@
 
 <!-- counts -->
 
-<p align="center"><a href="README.md">English</a> · <a href="#多模态智能体的方法与框架">方法与框架</a> · <a href="#模态与环境">模态与环境</a> · <a href="#多模态智能体的前沿技术">前沿技术</a> · <a href="SYSTEMS.zh-CN.md">147 个系统与方法</a> · <a href="#评测基准">45 个评测基准</a> · <a href="CONTRIBUTING.md">参与贡献</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="#多模态智能体的方法与框架">方法与框架</a> · <a href="#模态与环境">模态与环境</a> · <a href="#多模态智能体的前沿技术">前沿技术</a> · <a href="SYSTEMS.zh-CN.md">147 个系统与方法</a> · <a href="#评测基准">47 个评测基准</a> · <a href="CONTRIBUTING.md">参与贡献</a></p>
 
 <!-- /counts -->
 
@@ -755,6 +755,7 @@
 | [M³-Bench](https://arxiv.org/abs/2511.17729 "M³-Bench: Multi-Modal, Multi-Hop, Multi-Threaded Tool-Using MLLM Agent Benchmark") · 2025<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2511.17729)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/EtaYang10th/Open-M3-Bench) | 在多分支多模态任务中跨工具传递中间结果<br>*任务完成率* |
 | [COMMA](https://arxiv.org/abs/2410.07553 "COMMA: A Communicative Multimodal Multi-Agent Benchmark") · 2024<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2410.07553)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/tossowski/COMMA) | 与掌握不同信息的伙伴交换线索，共同解谜<br>*解题成功率* |
 | [GAIA](https://arxiv.org/abs/2311.12983 "GAIA: a benchmark for General AI Assistants") · 2023<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2311.12983)&nbsp;[![Data](assets/readme/data.svg)](https://huggingface.co/datasets/gaia-benchmark/GAIA) | 通过浏览网页、查阅文件和调用工具回答实际问题<br>*答案准确率* |
+| [AICC Bench](https://arxiv.org/abs/2612.30293 "AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?") · 2026<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2612.30293)&nbsp;[![Data](assets/readme/data.svg)](https://huggingface.co/datasets/sungguk/aicc-bench) | 在通话中判断何时需要检索，并在时限内说出答案<br>*按证据状态统计检索决策，按时限评估口头答案的准确率* |
 | [Audio2Tool](https://arxiv.org/abs/2604.22821 "Audio2Tool: Speak, Call, Act -- A Dataset for Benchmarking Speech Tool Use") · 2026<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2604.22821)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/audio2tool/Audio2Tool) | 根据口头请求选择工具并生成调用参数<br>*工具选择准确率、参数 F1* |
 
 [返回顶部 ↑](#多模态智能体精选)
@@ -763,6 +764,7 @@
 
 | 基准 | 任务与指标 |
 | --- | --- |
+| [TickCUA Boards](https://arxiv.org/abs/2612.44286 "TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters") · 2026<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2612.44286)&nbsp;[![Data](assets/readme/data.svg)](https://huggingface.co/datasets/sungguk/TickCUA-Boards) | 根据先前提示的顺序，在列表重排后打开对应的报告<br>*按钮启用后 600 毫秒内两种提示顺序均点击正确的比例* |
 | [Online-Mind2Web](https://arxiv.org/abs/2504.01382 "An Illusion of Progress? Assessing the Current State of Web Agents") · 2025<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2504.01382)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/OSU-NLP-Group/Online-Mind2Web) | 在实际运行的网站上完成用户请求<br>*任务成功率* |
 | [VisualWebArena](https://arxiv.org/abs/2401.13649 "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks") · 2024<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2401.13649)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/web-arena-x/visualwebarena) | 依据视觉线索购物、浏览分类信息或参与论坛互动<br>*任务成功率* |
 | [WorkArena](https://arxiv.org/abs/2403.07718 "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?") · 2024<br>[![Paper](assets/readme/paper.svg)](https://arxiv.org/abs/2403.07718)&nbsp;[![GitHub](assets/readme/github.svg)](https://github.com/ServiceNow/WorkArena) | 在 ServiceNow 中查记录、填表单和检索知识库<br>*任务成功率* |
